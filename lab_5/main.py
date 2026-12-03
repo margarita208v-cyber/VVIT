@@ -1,5 +1,5 @@
-from models import Vehicle, Car, Truck, Motorcycle, ElectricCar
 from garage import Garage
+from models import Car, ElectricCar, Motorcycle, Truck, Vehicle
 
 
 def main():

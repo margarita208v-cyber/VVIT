@@ -144,16 +144,14 @@ def calculate_sum(numbers):
 def find_min(numbers):
     minimum = numbers[0]
     for i in numbers:
-        if i < minimum:
-            minimum = i
+        minimum = min(minimum, i)
     return minimum
 
 
 def find_max(numbers):
     maximum = numbers[0]
     for o in numbers:
-        if o > maximum:
-            maximum = o
+        maximum = max(maximum, o)
     return maximum
 
 
@@ -201,10 +199,8 @@ def analyze(numbers):
     maximum = numbers[0]
     total = 0
     for n in numbers:
-        if n < minimum:
-            minimum = n
-        if n > maximum:
-            maximum = n
+        minimum = min(minimum, n)
+        maximum = max(maximum, n)
         total += n
     average = total / len(numbers)
     return minimum, maximum, average
@@ -239,16 +235,14 @@ def calculate_average(measurements):
 def find_minimum(measurements):
     minimum = measurements[0]
     for o in measurements:
-        if o < minimum:
-            minimum = o
+        minimum = min(minimum, o)
     return minimum
 
 
 def find_maximum(measurements):
     maximum = measurements[0]
     for r in measurements:
-        if r > maximum:
-            maximum = r
+        maximum = max(maximum, r)
     return maximum
 
 

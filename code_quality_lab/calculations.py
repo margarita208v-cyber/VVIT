@@ -12,8 +12,7 @@ def find_max(numbers):
         raise ValueError("Список не может быть пустым")
     maximum = numbers[0]
     for number in numbers[1:]:
-        if number > maximum:
-            maximum = number
+        maximum = max(maximum, number)
     return maximum
 
 
@@ -35,10 +34,8 @@ def analyze_numbers(numbers):
 
     for number in numbers:
         total += number
-        if number > maximum:
-            maximum = number
-        if number < minimum:
-            minimum = number
+        maximum = max(maximum, number)
+        minimum = min(minimum, number)
 
     average = total / len(numbers)
     return minimum, maximum, average

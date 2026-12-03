@@ -1,17 +1,17 @@
+from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
-    QMainWindow,
-    QWidget,
+    QComboBox,
+    QHBoxLayout,
     QLabel,
     QLineEdit,
-    QPushButton,
     QListWidget,
     QListWidgetItem,
+    QMainWindow,
     QMessageBox,
+    QPushButton,
     QVBoxLayout,
-    QHBoxLayout,
-    QComboBox,
+    QWidget,
 )
-from PyQt6.QtCore import Qt
 
 
 class MainWindow(QMainWindow):

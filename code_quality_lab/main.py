@@ -1,4 +1,4 @@
-from calculations import calculate_average, find_max, count_positive, analyze_numbers
+from calculations import analyze_numbers, calculate_average, count_positive, find_max
 
 if __name__ == "__main__":
     assert calculate_average([10, 20, 30]) == 20

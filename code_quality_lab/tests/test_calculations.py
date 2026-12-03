@@ -1,10 +1,11 @@
-import sys
 import os
+import sys
+
 import pytest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from calculations import calculate_average, count_positive, find_max, analyze_numbers
+from calculations import analyze_numbers, calculate_average, count_positive, find_max
 
 
 def test_average_positive():

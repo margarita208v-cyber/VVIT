@@ -1,7 +1,7 @@
-from .vehicle import Vehicle
 from .car import Car
-from .truck import Truck
-from .motorcycle import Motorcycle
 from .electric_car import ElectricCar
+from .motorcycle import Motorcycle
+from .truck import Truck
+from .vehicle import Vehicle
 
-__all__ = ["Vehicle", "Car", "Truck", "Motorcycle", "ElectricCar"]  # Задание 12
+__all__ = ["Car", "ElectricCar", "Motorcycle", "Truck", "Vehicle"]  # Задание 12

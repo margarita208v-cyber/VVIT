@@ -5,7 +5,7 @@ import logging
 from pathlib import Path
 
 from utils.reader import read_numbers
-from utils.statistics import calculate_average, find_min, find_max
+from utils.statistics import calculate_average, find_max, find_min
 
 CONFIG_PATH = Path("config.json")
 
