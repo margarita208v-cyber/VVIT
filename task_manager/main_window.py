@@ -1,7 +1,15 @@
 from PyQt6.QtWidgets import (
-    QMainWindow, QWidget, QLabel, QLineEdit, QPushButton,
-    QListWidget, QListWidgetItem, QMessageBox,
-    QVBoxLayout, QHBoxLayout, QComboBox,
+    QMainWindow,
+    QWidget,
+    QLabel,
+    QLineEdit,
+    QPushButton,
+    QListWidget,
+    QListWidgetItem,
+    QMessageBox,
+    QVBoxLayout,
+    QHBoxLayout,
+    QComboBox,
 )
 from PyQt6.QtCore import Qt
 
@@ -22,7 +30,7 @@ class MainWindow(QMainWindow):
         central = QWidget()
         self.setCentralWidget(central)
 
-        # Виджеты 
+        # Виджеты
         self.label_new = QLabel("Новая задача")
 
         self.input_task = QLineEdit()
@@ -47,7 +55,7 @@ class MainWindow(QMainWindow):
         # Задание 13
         self.statusBar().showMessage("Готово")
 
-        #  Компоновка Задание 4 
+        #  Компоновка Задание 4
         top_layout = QHBoxLayout()
         top_layout.addWidget(self.input_task)
         top_layout.addWidget(self.priority_box)
@@ -69,13 +77,13 @@ class MainWindow(QMainWindow):
 
         central.setLayout(main_layout)
 
-    # Задание 12 подключение сигналов 
+    # Задание 12 подключение сигналов
     def connect_signals(self):
-        self.btn_add.clicked.connect(self.add_task)          # Задание 5
-        self.input_task.returnPressed.connect(self.add_task) # Задание 7
-        self.btn_delete.clicked.connect(self.delete_task)    # Задание 8
-        self.btn_clear.clicked.connect(self.clear_tasks)     # Задание 10
-        self.btn_done.clicked.connect(self.mark_done)        # Задание 13
+        self.btn_add.clicked.connect(self.add_task)  # Задание 5
+        self.input_task.returnPressed.connect(self.add_task)  # Задание 7
+        self.btn_delete.clicked.connect(self.delete_task)  # Задание 8
+        self.btn_clear.clicked.connect(self.clear_tasks)  # Задание 10
+        self.btn_done.clicked.connect(self.mark_done)  # Задание 13
         self.list_tasks.itemChanged.connect(self.update_counter)  # счётчик при чекбоксе
 
     # Задание 5 + 6
@@ -96,8 +104,8 @@ class MainWindow(QMainWindow):
 
         self.list_tasks.addItem(item)
         self.input_task.clear()
-        self.update_counter()                                # Задание 11
-        self.statusBar().showMessage(f"Добавлено: {text}")   # Задание 13
+        self.update_counter()  # Задание 11
+        self.statusBar().showMessage(f"Добавлено: {text}")  # Задание 13
 
     # Задание 8 + 9 удаление задачи
     def delete_task(self):
@@ -110,7 +118,8 @@ class MainWindow(QMainWindow):
 
         # Задание 9
         answer = QMessageBox.question(
-            self, "Подтверждение",
+            self,
+            "Подтверждение",
             f"Удалить задачу?\n\n{current.text()}",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,
@@ -119,7 +128,7 @@ class MainWindow(QMainWindow):
         if answer == QMessageBox.StandardButton.Yes:
             row = self.list_tasks.row(current)
             self.list_tasks.takeItem(row)
-            self.update_counter()                            # Задание 11
+            self.update_counter()  # Задание 11
             self.statusBar().showMessage("Задача удалена")
 
     # Задание 10 очистка всего списка
@@ -129,7 +138,8 @@ class MainWindow(QMainWindow):
             return
 
         answer = QMessageBox.question(
-            self, "Подтверждение",
+            self,
+            "Подтверждение",
             "Удалить все задачи?",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,
@@ -137,20 +147,19 @@ class MainWindow(QMainWindow):
 
         if answer == QMessageBox.StandardButton.Yes:
             self.list_tasks.clear()
-            self.update_counter()                            # Задание 11
+            self.update_counter()  # Задание 11
             self.statusBar().showMessage("Все задачи удалены")
 
     # Задание 11
     def update_counter(self):
         total = self.list_tasks.count()
         done = sum(
-            1 for i in range(total)
+            1
+            for i in range(total)
             if self.list_tasks.item(i).checkState() == Qt.CheckState.Checked
         )
         # Задание 13
-        self.label_counter.setText(
-            f"Количество задач: {total} (выполнено: {done})"
-        )
+        self.label_counter.setText(f"Количество задач: {total} (выполнено: {done})")
 
         # Задание 13
         self.setWindowTitle(f"Менеджер задач — {total} задач")
@@ -162,5 +171,5 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "Ошибка", "Выберите задачу")
             return
 
-        current.setCheckState(Qt.CheckState.Checked) 
+        current.setCheckState(Qt.CheckState.Checked)
         self.statusBar().showMessage("Задача отмечена выполненной")

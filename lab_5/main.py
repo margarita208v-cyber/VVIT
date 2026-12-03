@@ -15,11 +15,11 @@ def main():
     print(car.get_info())
     car.accelerate(653)
     print(car.get_info())
-    car.brake(3456789)        # скорость не станет отрицательной
+    car.brake(3456789)  # скорость не станет отрицательной
     print(car.get_info())
     car.stop()
     print(car.get_info())
-    print(car)            # __str__
+    print(car)  # __str__
     print()
 
     print("--- Задание 4: попытка задать отрицательную скорость ---")
@@ -31,14 +31,12 @@ def main():
 
     truck = Truck("Haval", "Jolion", 2019, max_load=20.0)
     moto = Motorcycle("BMW", "Motorrad", 2021, has_sidecar=False)
-    ev = ElectricCar("Tesla", "Model 3", 2023, doors=4,
-                     battery_kwh=75.0, range_km=560)
+    ev = ElectricCar("Tesla", "Model 3", 2023, doors=4, battery_kwh=75.0, range_km=560)
 
     vehicles = [car, truck, moto, ev]
 
     print("--- Задание 9: полиморфный вызов move() и get_info() ---")
     for v in vehicles:
-
         v.accelerate(50)
         print(v.move())
         print(v.get_info())

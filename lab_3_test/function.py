@@ -1,17 +1,21 @@
 # ЗАДАНИЕ 1: Создание и вызов функций
 print("ЗАДАНИЕ 1")
 
+
 def greet(name):
     print(f"Привет, {name}!")
 
+
 def square(number):
-    return number ** 2
+    return number**2
+
 
 def max_of_two(a, b):
     if a > b:
         return a
     else:
         return b
+
 
 greet("Маша")
 greet("Сергей")
@@ -23,16 +27,20 @@ print("Максимум из 15 и 9:", max_of_two(15, 9))
 # ЗАДАНИЕ 2: Аргументы и возвращаемые значения
 print("ЗАДАНИЕ 2")
 
+
 def calculate_rectangle(width, height):
     return width * height
 
+
 def calculate_perimeter(width, height):
     return 2 * (width + height)
+
 
 def describe_rectangle(width, height, unit="см"):
     print(f"Прямоугольник: ширина = {width} {unit}, высота = {height} {unit}")
     print(f"Площадь = {calculate_rectangle(width, height)} кв.{unit}")
     print(f"Периметр = {calculate_perimeter(width, height)} {unit}")
+
 
 describe_rectangle(5, 15)
 print()
@@ -43,16 +51,18 @@ print("ЗАДАНИЕ 3")
 
 value = 10
 
+
 def example():
     value = 20
     local_var = 99
     print(value)
 
+
 example()
 print(value)
 
 try:
-    print(local_var) # type: ignore
+    print(local_var)  # type: ignore
 except NameError as e:
     print("Ошибка:", e)
 
@@ -130,12 +140,14 @@ def calculate_sum(numbers):
         total += n
     return total
 
+
 def find_min(numbers):
     minimum = numbers[0]
     for i in numbers:
         if i < minimum:
             minimum = i
     return minimum
+
 
 def find_max(numbers):
     maximum = numbers[0]
@@ -144,7 +156,23 @@ def find_max(numbers):
             maximum = o
     return maximum
 
-numbers = [4, 8, 15, 16, -429, -2, 392, 23, 42, 7, 11, 3, 9, 462,]
+
+numbers = [
+    4,
+    8,
+    15,
+    16,
+    -429,
+    -2,
+    392,
+    23,
+    42,
+    7,
+    11,
+    3,
+    9,
+    462,
+]
 print("Собственная сумма:", calculate_sum(numbers), "| Встроенная:", sum(numbers))
 print("Собственный минимум:", find_min(numbers), "| Встроенный:", min(numbers))
 print("Собственный максимум:", find_max(numbers), "| Встроенный:", max(numbers))
@@ -158,6 +186,7 @@ def find_element(numbers, target):
         if numbers[i] == target:
             return i
     return -1
+
 
 numbers = [4, 8, 15, 16, 23, 42, 7, 11, 3, 9, 5372, 103, -320, -2, -29]
 print("Поиск 23:", find_element(numbers, 23))
@@ -180,6 +209,7 @@ def analyze(numbers):
     average = total / len(numbers)
     return minimum, maximum, average
 
+
 numbers = [-10, 3, -2, 8, -5, 573, -99, -32, 33, 268, 1038]
 min_val, max_val, avg_val = analyze(numbers)
 print("Минимум:", min_val)
@@ -198,11 +228,13 @@ print("Сортировка по модулю:", abs_sort)
 # ЗАДАНИЕ 12: Самостоятельная работа
 print("ЗАДАНИЕ 12")
 
+
 def calculate_average(measurements):
     total = 0
     for n in measurements:
         total += n
     return total / len(measurements)
+
 
 def find_minimum(measurements):
     minimum = measurements[0]
@@ -211,12 +243,14 @@ def find_minimum(measurements):
             minimum = o
     return minimum
 
+
 def find_maximum(measurements):
     maximum = measurements[0]
     for r in measurements:
         if r > maximum:
             maximum = r
     return maximum
+
 
 def count_above_average(measurements):
     avg = calculate_average(measurements)
@@ -226,18 +260,40 @@ def count_above_average(measurements):
             count += 1
     return count
 
+
 def find_value(measurements, target):
     for i in range(len(measurements)):
         if measurements[i] == target:
             return i
     return -1
 
-def analyze_measurements(measurements):
-    return (find_minimum(measurements),
-            find_maximum(measurements),
-            calculate_average(measurements))
 
-measurements = [12, 45, 7, 23, 89, -90, -2, 0, 34, 56, 11, 78, 5, 789, -64, 326,]
+def analyze_measurements(measurements):
+    return (
+        find_minimum(measurements),
+        find_maximum(measurements),
+        calculate_average(measurements),
+    )
+
+
+measurements = [
+    12,
+    45,
+    7,
+    23,
+    89,
+    -90,
+    -2,
+    0,
+    34,
+    56,
+    11,
+    78,
+    5,
+    789,
+    -64,
+    326,
+]
 minimum, maximum, average = analyze_measurements(measurements)
 
 print("Количество измерений:", len(measurements))
@@ -246,7 +302,9 @@ print("Максимальное значение:", maximum)
 print("Среднее значение:", average)
 print("Количество выше среднего:", count_above_average(measurements))
 
-target = int(input("Введите значение для поиска: ")) # это часть где сам вводишь и ищешь а все выше автоматически
+target = int(
+    input("Введите значение для поиска: ")
+)  # это часть где сам вводишь и ищешь а все выше автоматически
 result = find_value(measurements, target)
 if result != -1:
     print(f"Значение {target} найдено по индексу {result}")

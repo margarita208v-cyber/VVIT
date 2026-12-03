@@ -2,7 +2,6 @@ from models.vehicle import Vehicle
 
 
 class Garage:
-   
     def __init__(self):
         self.vehicles: list[Vehicle] = []
 
@@ -24,5 +23,6 @@ class Garage:
             print(f"{i}. {v.get_info()}")
 
     def find_by_brand(self, brand: str) -> list[Vehicle]:
-        return [v for v in self.vehicles
-                if v.brand.lower() == brand.lower()]       #Задание 10
+        return [
+            v for v in self.vehicles if v.brand.lower() == brand.lower()
+        ]  # Задание 10
