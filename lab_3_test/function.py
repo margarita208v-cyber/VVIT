@@ -52,7 +52,7 @@ example()
 print(value)
 
 try:
-    print(local_var)
+    print(local_var) # type: ignore
 except NameError as e:
     print("Ошибка:", e)
 
