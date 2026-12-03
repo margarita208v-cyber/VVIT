@@ -4,7 +4,7 @@ import pytest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from calculations import calculate_average, count_positive, find_max
+from calculations import calculate_average, count_positive, find_max,  analyze_numbers
 
 
 def test_average_positive():
@@ -46,3 +46,22 @@ def test_count_positive_all_non_positive():
 def test_average_empty_list():
     with pytest.raises(ValueError):
         calculate_average([])
+
+def test_analyze_mixed():
+    assert analyze_numbers([10, 20, 30]) == (10, 30, 20)
+
+def test_analyze_all_negative():
+    assert analyze_numbers([-10, -5, -20]) == (-20, -5, -35 / 3)
+
+def test_analyze_single_value():
+    assert analyze_numbers([5]) == (5, 5, 5)
+
+def test_analyze_positive_only():
+    assert analyze_numbers([1, 2, 3, 4]) == (1, 4, 2.5)
+
+def test_analyze_with_zero():
+    assert analyze_numbers([0, 0, 0]) == (0, 0, 0)
+
+def test_analyze_empty_list():
+    with pytest.raises(ValueError):
+        analyze_numbers([])
